@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ movie["title"] }} - Kurd Movie</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            KURD<span>MOVIE</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Movies</a>
+            <a href="#">Series</a>
+        </div>
+
+    </nav>
+
+
+    <section class="movie-details">
+
+        <div class="movie-poster">
+            🎬
+        </div>
+
+        <div class="movie-info">
+
+            <p class="small-title">
+                KURD MOVIE
+            </p>
+
+            <h1>
+                {{ movie["title"] }}
+            </h1>
+
+            <p class="movie-year">
+                {{ movie["year"] }}
+            </p>
+
+            <p class="description">
+                {{ movie["description"] }}
+            </p>
+
+            <button class="watch-btn">
+                ▶ Watch Movie
+            </button>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

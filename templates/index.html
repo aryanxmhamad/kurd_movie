@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,9 +38,14 @@
 
         <div class="hero-content">
 
-            <p class="small-title">WELCOME TO KURD MOVIE</p>
+            <p class="small-title">
+                WELCOME TO KURD MOVIE
+            </p>
 
-            <h1>Watch Your Favorite<br>Movies & Series</h1>
+            <h1>
+                Watch Your Favorite<br>
+                Movies & Series
+            </h1>
 
             <p>
                 Discover movies and series in one place.
@@ -61,33 +67,49 @@
 
         <div class="movie-grid">
 
-            <div class="movie-card">
-                <div class="poster">🎬</div>
-                <h3>Movie One</h3>
-                <p>2026</p>
-            </div>
+            {% for movie in movies %}
 
-            <div class="movie-card">
-                <div class="poster">🎬</div>
-                <h3>Movie Two</h3>
-                <p>2026</p>
-            </div>
+                <a href="{{ url_for('movie_details', movie_id=movie['id']) }}"
+                   class="movie-link">
 
-            <div class="movie-card">
-                <div class="poster">🎬</div>
-                <h3>Movie Three</h3>
-                <p>2025</p>
-            </div>
+                    <div class="movie-card">
 
-            <div class="movie-card">
-                <div class="poster">🎬</div>
-                <h3>Movie Four</h3>
-                <p>2025</p>
-            </div>
+                        <div class="poster">
+                            🎬
+                        </div>
+
+                        <h3>
+                            {{ movie["title"] }}
+                        </h3>
+
+                        <p>
+                            {{ movie["year"] }}
+                        </p>
+
+                    </div>
+
+                </a>
+
+            {% else %}
+
+                <p>No movies available yet.</p>
+
+            {% endfor %}
 
         </div>
 
     </section>
 
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Kurd Movie. All rights reserved.
+        </p>
+
+    </footer>
+
 </body>
+
 </html>

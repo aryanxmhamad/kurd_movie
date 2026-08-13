@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0b0f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    background: #111116;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e50914;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #e50914;
+}
+
+
+/* SEARCH */
+
+.search {
+    display: flex;
+}
+
+.search input {
+    padding: 10px;
+    width: 200px;
+    background: #222;
+    border: none;
+    color: white;
+}
+
+.search button {
+    padding: 10px 15px;
+    background: #e50914;
+    color: white;
+    border: none;
+}
+
+
+/* HERO */
+
+.hero {
+    height: 500px;
+
+    display: flex;
+    align-items: center;
+
+    padding-left: 8%;
+
+    background:
+        linear-gradient(to right, #0b0b0f 20%, transparent),
+        linear-gradient(to top, #0b0b0f, transparent);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.small-title {
+    color: #e50914;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #bbb;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.explore-btn {
+    background: #e50914;
+    border: none;
+    padding: 14px 25px;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* MOVIES */
+
+.movies-section {
+    padding: 40px 6%;
+}
+
+.movies-section h2 {
+    margin-bottom: 25px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.movie-card {
+    background: #15151c;
+    padding-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.poster {
+    height: 280px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #252530;
+
+    font-size: 50px;
+}
+
+.movie-card h3 {
+    padding: 12px 15px 5px;
+}
+
+.movie-card p {
+    padding-left: 15px;
+    color: #888;
+}
