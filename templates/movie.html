@@ -31,9 +31,9 @@
     <section class="movie-details">
 
         <div class="movie-poster">
-            🎬
-        </div>
-
+            <img src="{{ url_for('static', filename='images/' + movie['poster']) }}"
+                 alt="{{ movie['title'] }}">
+         </div>
         <div class="movie-info">
 
             <p class="small-title">

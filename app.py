@@ -35,6 +35,9 @@ def movie_details(movie_id):
 
     return render_template("movie.html", movie=movie)
 
+@app.route("/admin")
+def admin():
+    return render_template("admin.html")
 
 if __name__ == "__main__":
     app.run(debug=True)

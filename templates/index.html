@@ -74,8 +74,9 @@
 
                     <div class="movie-card">
 
-                        <div class="poster">
-                            🎬
+                        <<div class="poster">
+                            <img src="{{ url_for('static', filename='images/' + movie['poster']) }}"
+                                alt="{{ movie['title'] }}">
                         </div>
 
                         <h3>
