@@ -1,110 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
+<form method="POST" enctype="multipart/form-data">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <label for="title">
+        Movie Title
+    </label>
 
-    <title>Admin - Kurd Movie</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-
-<body>
-
-    <nav class="navbar">
-
-        <div class="logo">
-            KURD<span>MOVIE</span>
-        </div>
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/admin">Admin</a>
-        </div>
-
-    </nav>
+    <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Enter movie title"
+        required
+    >
 
 
-    <section class="admin-section">
+    <label for="year">
+        Release Year
+    </label>
 
-        <h1>Add New Movie</h1>
-
-        <form method="POST">
-
-            <label for="title">
-                Movie Title
-            </label>
-
-            <input
-                type="text"
-                id="title"
-                name="title"
-                placeholder="Enter movie title"
-                required
-            >
+    <input
+        type="number"
+        id="year"
+        name="year"
+        placeholder="2026"
+        required
+    >
 
 
-            <label for="year">
-                Release Year
-            </label>
+    <label for="description">
+        Description
+    </label>
 
-            <input
-                type="number"
-                id="year"
-                name="year"
-                placeholder="2026"
-                required
-            >
-
-
-            <label for="description">
-                Description
-            </label>
-
-            <textarea
-                id="description"
-                name="description"
-                placeholder="Enter movie description"
-                required
-            ></textarea>
+    <textarea
+        id="description"
+        name="description"
+        placeholder="Enter movie description"
+        required
+    ></textarea>
 
 
-            <label for="poster">
-                Poster Filename
-            </label>
+    <label for="poster">
+        Movie Poster
+    </label>
 
-            <input
-                type="text"
-                id="poster"
-                name="poster"
-                placeholder="movie1.jpg"
-                required
-            >
-
-
-            <label for="video">
-                Video Filename
-            </label>
-
-            <input
-                type="text"
-                id="video"
-                name="video"
-                placeholder="movie1.mp4"
-            >
+    <input
+        type="file"
+        id="poster"
+        name="poster"
+        accept="image/*"
+    >
 
 
-            <button type="submit">
-                Add Movie
-            </button>
+    <label for="video">
+        Video Filename
+    </label>
 
-        </form>
+    <input
+        type="text"
+        id="video"
+        name="video"
+        placeholder="movie1.mp4"
+    >
 
-    </section>
 
+    <button type="submit">
+        Add Movie
+    </button>
 
-</body>
-
-</html>
+</form>
