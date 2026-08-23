@@ -5,19 +5,23 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
-# Folder for uploaded posters
-UPLOAD_FOLDER = "static/images"
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+# Upload folders
+IMAGE_FOLDER = "static/images"
+VIDEO_FOLDER = "static/videos"
 
-# Make sure the images folder exists
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+app.config["IMAGE_FOLDER"] = IMAGE_FOLDER
+app.config["VIDEO_FOLDER"] = VIDEO_FOLDER
 
-# Create database/tables
+# Create folders if they don't exist
+os.makedirs(IMAGE_FOLDER, exist_ok=True)
+os.makedirs(VIDEO_FOLDER, exist_ok=True)
+
+# Create database
 create_database()
 
 
 # =========================
-# HOME PAGE
+# HOME
 # =========================
 
 @app.route("/")
@@ -63,7 +67,7 @@ def movie_details(movie_id):
 
 
 # =========================
-# ADMIN PAGE
+# ADMIN
 # =========================
 
 @app.route("/admin", methods=["GET", "POST"])
@@ -71,18 +75,18 @@ def admin():
 
     if request.method == "POST":
 
-        # Get information from form
         title = request.form["title"]
         year = request.form["year"]
         description = request.form["description"]
-        video = request.form["video"]
 
-        # Get uploaded poster
+        # -------------------------
+        # POSTER
+        # -------------------------
+
         poster_file = request.files.get("poster")
 
         poster_filename = ""
 
-        # Save poster
         if poster_file and poster_file.filename:
 
             poster_filename = secure_filename(
@@ -91,12 +95,36 @@ def admin():
 
             poster_file.save(
                 os.path.join(
-                    app.config["UPLOAD_FOLDER"],
+                    app.config["IMAGE_FOLDER"],
                     poster_filename
                 )
             )
 
-        # Save movie to database
+        # -------------------------
+        # VIDEO
+        # -------------------------
+
+        video_file = request.files.get("video")
+
+        video_filename = ""
+
+        if video_file and video_file.filename:
+
+            video_filename = secure_filename(
+                video_file.filename
+            )
+
+            video_file.save(
+                os.path.join(
+                    app.config["VIDEO_FOLDER"],
+                    video_filename
+                )
+            )
+
+        # -------------------------
+        # DATABASE
+        # -------------------------
+
         db = get_db()
 
         db.execute(
@@ -110,22 +138,20 @@ def admin():
                 year,
                 description,
                 poster_filename,
-                video
+                video_filename
             )
         )
 
         db.commit()
         db.close()
 
-        # Go back to homepage
         return redirect(url_for("home"))
 
-    # Show admin page
     return render_template("admin.html")
 
 
 # =========================
-# START FLASK
+# START SERVER
 # =========================
 
 if __name__ == "__main__":

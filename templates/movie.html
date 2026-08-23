@@ -13,6 +13,7 @@
 
 <body>
 
+    <!-- Navigation -->
     <nav class="navbar">
 
         <div class="logo">
@@ -28,12 +29,21 @@
     </nav>
 
 
+    <!-- Movie Details -->
     <section class="movie-details">
 
+        <!-- Poster -->
         <div class="movie-poster">
-            <img src="{{ url_for('static', filename='images/' + movie['poster']) }}"
-                 alt="{{ movie['title'] }}">
-         </div>
+
+            <img
+                src="{{ url_for('static', filename='images/' + movie['poster']) }}"
+                alt="{{ movie['title'] }}"
+            >
+
+        </div>
+
+
+        <!-- Movie Information -->
         <div class="movie-info">
 
             <p class="small-title">
@@ -52,9 +62,33 @@
                 {{ movie["description"] }}
             </p>
 
-            <button class="watch-btn">
-                ▶ Watch Movie
-            </button>
+
+            <!-- Video Player -->
+
+            {% if movie["video"] %}
+
+                <video
+                    controls
+                    width="100%"
+                    poster="{{ url_for('static', filename='images/' + movie['poster']) }}"
+                >
+
+                    <source
+                        src="{{ url_for('static', filename='videos/' + movie['video']) }}"
+                        type="video/mp4"
+                    >
+
+                    Your browser does not support video playback.
+
+                </video>
+
+            {% else %}
+
+                <p>
+                    Video not available yet.
+                </p>
+
+            {% endif %}
 
         </div>
 
