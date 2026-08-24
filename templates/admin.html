@@ -1,69 +1,222 @@
-<form method="POST" enctype="multipart/form-data">
+<!DOCTYPE html>
+<html lang="en">
 
-    <label for="title">
-        Movie Title
-    </label>
+<head>
 
-    <input
-        type="text"
-        id="title"
-        name="title"
-        placeholder="Enter movie title"
-        required
-    >
+    <meta charset="UTF-8">
 
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <label for="year">
-        Release Year
-    </label>
+    <title>Admin Dashboard - Kurd Movie</title>
 
-    <input
-        type="number"
-        id="year"
-        name="year"
-        placeholder="2026"
-        required
-    >
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 
+</head>
 
-    <label for="description">
-        Description
-    </label>
+<body>
 
-    <textarea
-        id="description"
-        name="description"
-        placeholder="Enter movie description"
-        required
-    ></textarea>
+    <!-- NAVBAR -->
 
+    <nav class="navbar">
 
-    <label for="poster">
-        Movie Poster
-    </label>
+        <div class="logo">
+            KURD<span>MOVIE</span>
+        </div>
 
-    <input
-        type="file"
-        id="poster"
-        name="poster"
-        accept="image/*"
-    >
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
 
 
-        <label for="video">
-        Movie Video
-    </label>
+    <!-- ADMIN -->
 
-    <input
-        type="file"
-        id="video"
-        name="video"
-        accept="video/*"
-    >
+    <section class="admin-section">
+
+        <h1>
+            Admin Dashboard
+        </h1>
 
 
-    <button type="submit">
-        Add Movie
-    </button>
+        <!-- ADD MOVIE -->
 
-</form>
+        <h2>
+            Add New Movie
+        </h2>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label>
+                Movie Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Movie title"
+                required
+            >
+
+
+            <label>
+                Release Year
+            </label>
+
+            <input
+                type="number"
+                name="year"
+                placeholder="2026"
+                required
+            >
+
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                placeholder="Movie description"
+                required
+            ></textarea>
+
+
+            <label>
+                Movie Poster
+            </label>
+
+            <input
+                type="file"
+                name="poster"
+                accept="image/*"
+            >
+
+
+            <label>
+                Movie Video
+            </label>
+
+            <input
+                type="file"
+                name="video"
+                accept="video/*"
+            >
+
+
+            <button type="submit">
+                + Add Movie
+            </button>
+
+        </form>
+
+
+        <!-- MOVIE LIST -->
+
+        <h2>
+            Your Movies
+        </h2>
+
+        {% if movies %}
+
+            <div class="admin-movies">
+
+                {% for movie in movies %}
+
+                    <div class="admin-movie">
+
+                        {% if movie["poster"] %}
+
+                            <img
+                                src="{{ url_for(
+                                    'static',
+                                    filename='images/' + movie['poster']
+                                ) }}"
+                                alt="{{ movie['title'] }}"
+                            >
+
+                        {% else %}
+
+                            <div class="no-poster">
+                                🎬
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="admin-movie-info">
+
+                            <h3>
+                                {{ movie["title"] }}
+                            </h3>
+
+                            <p>
+                                {{ movie["year"] }}
+                            </p>
+
+
+                            <div class="admin-actions">
+
+                                <a
+                                    href="{{ url_for(
+                                        'edit_movie',
+                                        movie_id=movie['id']
+                                    ) }}"
+                                >
+                                    ✏️ Edit
+                                </a>
+
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'delete_movie',
+                                        movie_id=movie['id']
+                                    ) }}"
+                                    onsubmit="return confirm(
+                                        'Delete this movie?'
+                                    );"
+                                >
+
+                                    <button type="submit">
+                                        🗑️ Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                No movies available.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</body>
+
+</html>

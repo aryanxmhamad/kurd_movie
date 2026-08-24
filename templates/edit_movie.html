@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit {{ movie["title"] }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            KURD<span>MOVIE</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/admin">
+                Admin
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="admin-section">
+
+        <h1>
+            Edit Movie
+        </h1>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label>
+                Movie Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                value="{{ movie['title'] }}"
+                required
+            >
+
+
+            <label>
+                Release Year
+            </label>
+
+            <input
+                type="number"
+                name="year"
+                value="{{ movie['year'] }}"
+                required
+            >
+
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                required
+            >{{ movie['description'] }}</textarea>
+
+
+            <label>
+                Replace Poster
+            </label>
+
+            <input
+                type="file"
+                name="poster"
+                accept="image/*"
+            >
+
+
+            {% if movie["poster"] %}
+
+                <p>
+                    Current poster:
+                    {{ movie["poster"] }}
+                </p>
+
+            {% endif %}
+
+
+            <label>
+                Replace Video
+            </label>
+
+            <input
+                type="file"
+                name="video"
+                accept="video/*"
+            >
+
+
+            {% if movie["video"] %}
+
+                <p>
+                    Current video:
+                    {{ movie["video"] }}
+                </p>
+
+            {% endif %}
+
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+
+        <br>
+
+        <a href="/admin">
+            ← Back to Admin
+        </a>
+
+    </section>
+
+</body>
+
+</html>
