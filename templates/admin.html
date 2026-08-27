@@ -17,7 +17,7 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- Navigation -->
 
     <nav class="navbar">
 
@@ -40,7 +40,7 @@
     </nav>
 
 
-    <!-- ADMIN -->
+    <!-- Admin Dashboard -->
 
     <section class="admin-section">
 
@@ -49,113 +49,171 @@
         </h1>
 
 
-        <!-- ADD MOVIE -->
+        <!-- ========================= -->
+        <!-- ADD NEW MOVIE / SERIES -->
+        <!-- ========================= -->
 
-        <h2>
-            Add New Movie
-        </h2>
+        <div class="admin-form">
 
-        <form
-            method="POST"
-            enctype="multipart/form-data"
-        >
+            <h2>
+                Add New Movie / Series
+            </h2>
 
-            <label>
-                Movie Title
-            </label>
-
-            <input
-                type="text"
-                name="title"
-                placeholder="Movie title"
-                required
+            <form
+                method="POST"
+                enctype="multipart/form-data"
             >
 
+                <!-- Title -->
 
-            <label>
-                Release Year
-            </label>
+                <label for="title">
+                    Title
+                </label>
 
-            <input
-                type="number"
-                name="year"
-                placeholder="2026"
-                required
-            >
-
-
-            <label>
-                Description
-            </label>
-
-            <textarea
-                name="description"
-                placeholder="Movie description"
-                required
-            ></textarea>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter movie or series title"
+                    required
+                >
 
 
-            <label>
-                Movie Poster
-            </label>
+                <!-- Year -->
 
-            <input
-                type="file"
-                name="poster"
-                accept="image/*"
-            >
+                <label for="year">
+                    Release Year
+                </label>
 
-
-            <label>
-                Movie Video
-            </label>
-
-            <input
-                type="file"
-                name="video"
-                accept="video/*"
-            >
+                <input
+                    type="number"
+                    id="year"
+                    name="year"
+                    placeholder="2026"
+                    required
+                >
 
 
-            <button type="submit">
-                + Add Movie
-            </button>
+                <!-- Description -->
 
-        </form>
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Enter movie or series description"
+                    required
+                ></textarea>
 
 
-        <!-- MOVIE LIST -->
+                <!-- Type -->
 
-        <h2>
-            Your Movies
-        </h2>
+                <label for="type">
+                    Content Type
+                </label>
 
-        {% if movies %}
+                <select
+                    id="type"
+                    name="type"
+                    required
+                >
 
-            <div class="admin-movies">
+                    <option value="Movie">
+                        Movie
+                    </option>
+
+                    <option value="Series">
+                        Series
+                    </option>
+
+                </select>
+
+
+                <!-- Poster -->
+
+                <label for="poster">
+                    Poster
+                </label>
+
+                <input
+                    type="file"
+                    id="poster"
+                    name="poster"
+                    accept="image/*"
+                >
+
+
+                <!-- Video -->
+
+                <label for="video">
+                    Video
+                </label>
+
+                <input
+                    type="file"
+                    id="video"
+                    name="video"
+                    accept="video/*"
+                >
+
+
+                <!-- Submit -->
+
+                <button type="submit">
+                    + Add Content
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- YOUR MOVIES / SERIES -->
+        <!-- ========================= -->
+
+        <div class="admin-list">
+
+            <h2>
+                Your Movies & Series
+            </h2>
+
+
+            {% if movies %}
 
                 {% for movie in movies %}
 
                     <div class="admin-movie">
 
-                        {% if movie["poster"] %}
 
-                            <img
-                                src="{{ url_for(
-                                    'static',
-                                    filename='images/' + movie['poster']
-                                ) }}"
-                                alt="{{ movie['title'] }}"
-                            >
+                        <!-- POSTER -->
 
-                        {% else %}
+                        <div class="admin-poster">
 
-                            <div class="no-poster">
-                                🎬
-                            </div>
+                            {% if movie["poster"] %}
 
-                        {% endif %}
+                                <img
+                                    src="{{ url_for(
+                                        'static',
+                                        filename='images/' + movie['poster']
+                                    ) }}"
+                                    alt="{{ movie['title'] }}"
+                                >
 
+                            {% else %}
+
+                                <div class="no-poster">
+                                    🎬
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- INFORMATION -->
 
                         <div class="admin-movie-info">
 
@@ -163,12 +221,36 @@
                                 {{ movie["title"] }}
                             </h3>
 
+
                             <p>
                                 {{ movie["year"] }}
                             </p>
 
 
+                            <p>
+                                <strong>
+                                    Type:
+                                </strong>
+
+                                {{ movie["type"] }}
+                            </p>
+
+
+                            {% if movie["description"] %}
+
+                                <p>
+                                    {{ movie["description"] }}
+                                </p>
+
+                            {% endif %}
+
+
+                            <!-- ACTIONS -->
+
                             <div class="admin-actions">
+
+
+                                <!-- EDIT -->
 
                                 <a
                                     href="{{ url_for(
@@ -180,6 +262,8 @@
                                 </a>
 
 
+                                <!-- DELETE -->
+
                                 <form
                                     method="POST"
                                     action="{{ url_for(
@@ -187,7 +271,7 @@
                                         movie_id=movie['id']
                                     ) }}"
                                     onsubmit="return confirm(
-                                        'Delete this movie?'
+                                        'Are you sure you want to delete this content?'
                                     );"
                                 >
 
@@ -205,17 +289,29 @@
 
                 {% endfor %}
 
-            </div>
 
-        {% else %}
+            {% else %}
 
-            <p>
-                No movies available.
-            </p>
+                <p>
+                    No movies or series available yet.
+                </p>
 
-        {% endif %}
+            {% endif %}
+
+        </div>
 
     </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Kurd Movie. All rights reserved.
+        </p>
+
+    </footer>
 
 </body>
 

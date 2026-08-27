@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from models import create_database, get_db
 import os
 from werkzeug.utils import secure_filename
+from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
 
@@ -129,7 +130,7 @@ def admin():
         title = request.form["title"]
         year = request.form["year"]
         description = request.form["description"]
-
+        content_type = request.form["type"]
         # Poster
         poster_file = request.files.get("poster")
         poster_filename = ""
@@ -170,15 +171,16 @@ def admin():
         db.execute(
             """
             INSERT INTO movies
-            (title, year, description, poster, video)
-            VALUES (?, ?, ?, ?, ?)
+            (title, year, description, poster, video,type)
+            VALUES (?, ?, ?, ?, ?,?)
             """,
             (
                 title,
                 year,
                 description,
                 poster_filename,
-                video_filename
+                video_filename,
+                content_type
             )
         )
 
